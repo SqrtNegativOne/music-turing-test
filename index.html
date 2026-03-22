@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Musical Turing Test</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="Can you tell AI-generated music from human-made? Take the Musical Turing Test and find out.">
+</head>
+<body>
+
+  <!-- ═══ PLAYING STATE ═══ -->
+  <main id="screen-playing" class="screen active">
+    <header class="top-bar">
+      <div class="round-info">
+        <span id="round-counter">Round 1</span>
+        <span class="separator">•</span>
+        <span id="accuracy-display">0/0 correct</span>
+      </div>
+      <div class="score-display">
+        <span id="score-value">1000</span>
+        <span class="score-label">pts</span>
+        <span id="score-delta" class="score-delta"></span>
+      </div>
+    </header>
+
+    <div class="game-area">
+      <!-- Audio Player — Circular -->
+      <div class="circular-player">
+        <div class="player-ring-wrap">
+          <svg class="progress-ring" viewBox="0 0 140 140">
+            <circle class="progress-ring-bg" cx="70" cy="70" r="62" />
+            <circle class="progress-ring-fill" id="progress-ring-fill" cx="70" cy="70" r="62" />
+          </svg>
+          <button class="play-btn-large" id="play-btn" aria-label="Play/Pause">
+            <svg id="icon-play" viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+              <polygon points="6,3 20,12 6,21"/>
+            </svg>
+            <svg id="icon-pause" viewBox="0 0 24 24" width="48" height="48" fill="currentColor" style="display:none">
+              <rect x="5" y="3" width="4" height="18"/>
+              <rect x="15" y="3" width="4" height="18"/>
+            </svg>
+          </button>
+        </div>
+        <button class="replay-btn" id="replay-btn" aria-label="Replay from start" title="Replay">
+          ↺ Replay
+        </button>
+      </div>
+
+      <audio id="audio-el" preload="auto"></audio>
+
+      <!-- Bet Slider -->
+      <div class="bet-section" id="bet-section">
+        <label class="bet-label">
+          Place your bet: <strong id="bet-text">100</strong>
+        </label>
+        <input type="range" id="bet-slider" min="100" max="1000" step="50" value="100" class="bet-slider">
+        <div class="bet-scale">
+          <span>100</span>
+          <span id="bet-max-label">ALL IN</span>
+        </div>
+      </div>
+      <!-- Forced bet display (shown when score < 100) -->
+      <div class="bet-forced" id="bet-forced" style="display: none;">
+        <span class="bet-forced-text">Forced bet: <strong>100</strong></span>
+      </div>
+
+      <!-- Guess Buttons -->
+      <div class="guess-buttons">
+        <button class="guess-btn human-btn" id="btn-human">
+          <span class="guess-icon">🎸</span>
+          Human
+        </button>
+        <button class="guess-btn ai-btn" id="btn-ai">
+          <span class="guess-icon">🤖</span>
+          AI
+        </button>
+      </div>
+
+      <div class="streak-display" id="streak-display"></div>
+    </div>
+  </main>
+
+  <!-- ═══ REVEAL STATE ═══ -->
+  <main id="screen-reveal" class="screen">
+    <header class="top-bar">
+      <div class="round-info">
+        <span id="reveal-round-counter">Round 1</span>
+        <span class="separator">•</span>
+        <span id="reveal-accuracy">0/0 correct</span>
+      </div>
+      <div class="score-display">
+        <span id="reveal-score-value">0</span>
+        <span class="score-label">pts</span>
+      </div>
+    </header>
+
+    <div class="reveal-area">
+      <div class="result-indicator" id="result-indicator">
+        <!-- Filled by JS: CORRECT or WRONG -->
+      </div>
+
+      <div class="reveal-card" id="reveal-card">
+        <div class="reveal-source" id="reveal-source">
+          <!-- "This was AI" or "This was Human" -->
+        </div>
+        <div class="reveal-details" id="reveal-details">
+          <!-- Artist/model, caption, genre -->
+        </div>
+      </div>
+
+      <div class="reveal-score-change" id="reveal-score-change">
+        <!-- +150 or -100 -->
+      </div>
+
+      <div class="reveal-actions">
+        <button class="next-btn" id="btn-next">Next Round →</button>
+        <button class="done-btn" id="btn-done">I'm Done</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══ RESULTS STATE ═══ -->
+  <main id="screen-results" class="screen">
+    <div class="results-area">
+      <h1 class="results-title">Your Results</h1>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="final-score">0</div>
+          <div class="stat-label">Score</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="final-accuracy">0%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="final-streak">0</div>
+          <div class="stat-label">Best Streak</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="final-rounds">0</div>
+          <div class="stat-label">Rounds</div>
+        </div>
+      </div>
+
+      <div class="round-breakdown" id="round-breakdown">
+        <!-- Mini cards for each round -->
+      </div>
+
+      <div class="results-actions">
+        <button class="share-btn" id="btn-share">📋 Copy Results</button>
+        <button class="play-again-btn" id="btn-play-again">Play Again</button>
+      </div>
+      <div class="share-toast" id="share-toast">Copied to clipboard!</div>
+    </div>
+  </main>
+
+  <script src="js/game.js"></script>
+  <script src="js/share.js"></script>
+</body>
+</html>
